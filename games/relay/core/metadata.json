@@ -1,0 +1,42 @@
+{
+  "name": "relay_core",
+  "display_name": "Relay Core",
+  "icon": "icon.png",
+  "version": "0.4.4",
+  "type": "core",
+  "interface": "universal",
+  "category": "games",
+  "description": "Relay, a seeded beam-routing puzzle on gamekit (the Logos game SDK): the rules, the game loop and record, the proof-of-work digestion, the check of a finished game, the leaderboard (scores checked by replay, over Logos Delivery), and the RLN membership claim (produce_auth / verify_auth)",
+  "main": "relay_core_plugin",
+  "dependencies": [
+    {
+      "name": "delivery_module",
+      "version": ">=0.4.0"
+    }
+  ],
+  "nix": {
+    "packages": {
+      "build": [
+        "libsodium",
+        "curl"
+      ],
+      "runtime": [
+        "libsodium",
+        "curl"
+      ]
+    },
+    "external_libraries": [],
+    "cmake": {
+      "find_packages": [],
+      "extra_sources": [],
+      "extra_include_dirs": [
+        "src",
+        "gk"
+      ],
+      "extra_link_libraries": []
+    }
+  },
+  "optional_dependencies": [
+    "rln_module"
+  ]
+}
